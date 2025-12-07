@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 儿童识字小报生成器</h1>
+            <p class="subtitle">为5-9岁儿童创建有趣的识字学习小报</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 输入区域 -->
+            <section class="input-section">
+                <h2>✏️ 开始创作</h2>
+                <div class="input-group">
+                    <label for="theme">主题/场景</label>
+                    <input type="text" id="theme" placeholder="例如：超市、医院、公园、学校">
+                    <div class="examples">
+                        <span class="example-tag" data-theme="超市">超市</span>
+                        <span class="example-tag" data-theme="医院">医院</span>
+                        <span class="example-tag" data-theme="公园">公园</span>
+                        <span class="example-tag" data-theme="动物园">动物园</span>
+                        <span class="example-tag" data-theme="学校">学校</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="title">小报标题</label>
+                    <input type="text" id="title" placeholder="例如：《走进超市》《快乐医院》">
+                </div>
+
+                <button id="generate-btn" class="generate-btn" disabled>
+                    <span class="btn-text">生成小报</span>
+                    <span class="loading" style="display: none;">生成中...</span>
+                </button>
+            </section>
+
+            <!-- 提示词预览区域 -->
+            <section id="prompt-preview" class="prompt-preview" style="display: none;">
+                <h3>📝 生成的提示词</h3>
+                <div class="prompt-content">
+                    <pre id="prompt-text"></pre>
+                </div>
+                <div class="vocabulary-list">
+                    <h4>📚 包含的识字词汇</h4>
+                    <div id="vocabulary-grid"></div>
+                </div>
+            </section>
+
+            <!-- 生成结果区域 -->
+            <section id="result-section" class="result-section" style="display: none;">
+                <h3>🖼️ 生成结果</h3>
+                <div class="generation-progress" id="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p class="progress-text">正在生成图片，请稍候...</p>
+                </div>
+                <div class="result-image" id="result-container" style="display: none;">
+                    <img id="generated-image" src="" alt="生成的儿童识字小报">
+                    <div class="image-actions">
+                        <button id="download-btn" class="download-btn">
+                            📥 下载图片
+                        </button>
+                        <button id="regenerate-btn" class="secondary-btn">
+                            🔄 重新生成
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史记录区域 -->
+            <section id="history-section" class="history-section">
+                <h3>📚 历史记录</h3>
+                <div id="history-grid" class="history-grid">
+                    <p class="empty-history">暂无历史记录</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- API设置模态框 -->
+        <div id="api-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>🔑 API 设置</h3>
+                <div class="input-group">
+                    <label for="api-key">Nano Banana Pro API Key</label>
+                    <input type="password" id="api-key" placeholder="请输入您的API密钥">
+                    <small>获取API密钥：<a href="https://kie.ai/api-key" target="_blank">https://kie.ai/api-key</a></small>
+                </div>
+                <button id="save-api-btn" class="generate-btn">保存设置</button>
+            </div>
+        </div>
+
+        <!-- 设置按钮 -->
+        <button id="settings-btn" class="settings-btn">⚙️ 设置</button>
+    </div>
+
+    <script src="vocabulary.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
